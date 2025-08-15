@@ -1,0 +1,48 @@
+{
+  "name": "chess-ai-game",
+  "version": "1.0.0",
+  "description": "Game cờ tướng với AI thông minh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "train": "node train-ai.js",
+    "train-enhanced": "node train-enhanced-ai.js",
+    "test-2k": "node test-2000-plus-score.js",
+    "train-ml": "node -e \"const MLChessAI = require('./ml-ai'); const ai = new MLChessAI(); ai.selfPlayTraining(50).then(() => console.log('✅ ML Training completed'));\"",
+    "train-neural": "node -e \"const SimpleNeuralChessAI = require('./neural-ai-simple'); const ai = new SimpleNeuralChessAI(); ai.selfPlayTraining(30).then(() => console.log('✅ Simple Neural Training completed'));\"",
+    "train-genetic": "node -e \"const GeneticChessAI = require('./genetic-ai'); const ai = new GeneticChessAI(); ai.trainGeneticAlgorithm(50).then(() => console.log('✅ Genetic Training completed'));\"",
+    "test": "node -e \"const AITrainer = require('./train-ai'); const trainer = new AITrainer(); trainer.comparePerformance().then(() => console.log('✅ Performance test completed'));\"",
+    "test-ai": "node test_ai_system.js",
+    "ai-status": "curl -s http://localhost:3000/api/training/status | json_pp",
+    "ai-performance": "curl -s http://localhost:3000/api/performance | json_pp",
+    "ai-train": "curl -X POST http://localhost:3000/api/training/trigger",
+    "ai-reload": "curl -X POST http://localhost:3000/api/training/hot-reload",
+    "ai-export": "curl -X POST http://localhost:3000/api/data/export -H 'Content-Type: application/json' -d '{\"format\":\"json\"}'",
+    "ai-scenario": "curl -X POST http://localhost:3000/api/scenario/create -H 'Content-Type: application/json' -d '{\"scenarioType\":\"capture_opportunity\"}'",
+    "ai-check": "node check_ai_status.js",
+    "ai-monitor": "node continuous_training_monitor.js 20",
+    "self-play": "node continuous_training_monitor.js 15"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "chess",
+    "xiangqi",
+    "ai",
+    "machine-learning",
+    "neural-network",
+    "genetic-algorithm",
+    "q-learning"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

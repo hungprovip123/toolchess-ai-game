@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Cờ Tướng - Chiến Đấu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Panel điều khiển -->
+            <div class="col-md-3">
+                <div class="control-panel">
+                    <h3 class="text-center mb-4">Điều Khiển</h3>
+                    
+                    <!-- Chế độ chơi -->
+                    <div class="mb-3">
+                        <label class="form-label">Chế độ:</label>
+                        <select id="gameMode" class="form-select">
+                            <option value="setup">Đặt quân</option>
+                            <option value="play">Chơi game</option>
+                        </select>
+                    </div>
+
+                    <!-- Chọn quân để đặt -->
+                    <div class="mb-3" id="pieceSelector">
+                        <label class="form-label">Chọn quân địch:</label>
+                        <div class="btn-group w-100 mb-2" role="group">
+                            <input type="radio" class="btn-check" name="enemyPiece" id="tot" value="tot" checked>
+                            <label class="btn btn-outline-primary" for="tot">Tốt (15đ)</label>
+                            
+                            <input type="radio" class="btn-check" name="enemyPiece" id="si" value="si">
+                            <label class="btn btn-outline-primary" for="si">Sĩ (25đ)</label>
+                        </div>
+                        
+                        <div class="btn-group w-100 mb-2" role="group">
+                            <input type="radio" class="btn-check" name="enemyPiece" id="ma" value="ma">
+                            <label class="btn btn-outline-primary" for="ma">Mã (25đ)</label>
+                            
+                            <input type="radio" class="btn-check" name="enemyPiece" id="tuong" value="tuong">
+                            <label class="btn btn-outline-primary" for="tuong">Tượng (35đ)</label>
+                        </div>
+                        
+                        <div class="btn-group w-100 mb-2" role="group">
+                            <input type="radio" class="btn-check" name="enemyPiece" id="phao" value="phao">
+                            <label class="btn btn-outline-primary" for="phao">Pháo (45đ)</label>
+                            
+                            <input type="radio" class="btn-check" name="enemyPiece" id="xe-dich" value="xe-dich">
+                            <label class="btn btn-outline-warning" for="xe-dich">Xe Địch (36đ)</label>
+                        </div>
+                        
+                        <div class="btn-group w-100 mb-2" role="group">
+                            <input type="radio" class="btn-check" name="enemyPiece" id="tuong-dich" value="tuong-dich">
+                            <label class="btn btn-outline-danger" for="tuong-dich">Tướng Địch (100đ)</label>
+                            
+                            <input type="radio" class="btn-check" name="enemyPiece" id="xe" value="xe">
+                            <label class="btn btn-outline-success" for="xe">Xe (60đ) - Của bạn</label>
+                        </div>
+                    </div>
+
+                    <!-- Enemy Turn Mode Controls -->
+                    <div class="mb-3" id="enemyModeControls" style="display: none;">
+                        <h6>🎮 Lượt địch - Chọn hành động:</h6>
+                        <div class="btn-group w-100 mb-2" role="group">
+                            <input type="radio" class="btn-check" name="enemyMode" id="addMode" value="add">
+                            <label class="btn btn-outline-primary" for="addMode">➕ Thêm quân</label>
+                            
+                            <input type="radio" class="btn-check" name="enemyMode" id="moveMode" value="move" checked>
+                            <label class="btn btn-outline-info" for="moveMode">🔄 Di chuyển quân</label>
+                        </div>
+                        <small class="text-muted">💡 Có thể thực hiện nhiều actions trong 1 lượt! Nhấn "▶️ Tiếp tục" để kết thúc lượt.</small>
+                    </div>
+
+                    <!-- Nút điều khiển -->
+                    <div class="mb-3">
+                        <button id="startGame" class="btn btn-success w-100 mb-2">Bắt đầu game</button>
+                        <button id="resetBoard" class="btn btn-warning w-100 mb-2">Reset bàn cờ</button>
+                        <button id="clearBoard" class="btn btn-danger w-100 mb-2">Xóa tất cả</button>
+                        <button id="aiHint" class="btn btn-info w-100 mb-2">🧠 Enhanced AI Hint</button>
+                        <button id="originalAIHint" class="btn btn-outline-info w-100 mb-2">🤖 Original AI (Compare)</button>
+                        <button id="continueGame" class="btn btn-primary w-100" style="display: none;">▶️ Tiếp tục</button>
+                        <button id="cancelSelection" class="btn btn-secondary w-100 mb-2" style="display: none;">❌ Hủy chọn quân</button>
+                        <button id="configAI" class="btn btn-secondary w-100 mt-2">⚙️ Cấu hình AI API</button>
+                    </div>
+
+                    <!-- Thông tin game -->
+                    <div class="game-info">
+                        <h5>Thông tin:</h5>
+                        <p><strong>Lượt:</strong> <span id="turnCount">0</span>/200</p>
+                        <p><strong>Điểm:</strong> <span id="score">0</span></p>
+                        <p><strong>Trạng thái:</strong> <span id="gameStatus">Đang đặt quân</span></p>
+                        <p><strong>Tọa độ:</strong> <span id="coordinates">-</span></p>
+                    </div>
+
+                    <!-- Hướng dẫn -->
+                    <div class="mt-4">
+                        <h6>Hướng dẫn:</h6>
+                        <ul class="small">
+                            <li>Chọn quân địch và click vào điểm giao nhau để đặt</li>
+                            <li>Đặt quân xe của bạn</li>
+                            <li>Nhấn "Bắt đầu game" để bắt đầu chơi</li>
+                            <li><strong>Lượt của bạn:</strong> Di chuyển quân xe (màu xanh = an toàn, đỏ = nguy hiểm)</li>
+                            <li><strong>Lượt địch:</strong> Có thể thêm nhiều quân hoặc di chuyển quân tùy ý</li>
+                            <li>💪 <strong>NEW:</strong> Lượt địch có thể thực hiện nhiều actions!</li>
+                            <li>Nhấn "▶️ Kết thúc lượt địch" khi hoàn thành</li>
+                        </ul>
+                        
+                        <h6 class="mt-3">Quân cờ mới:</h6>
+                        <ul class="small">
+                            <li><strong>Mã:</strong> Di chuyển hình chữ L (2 ô + 1 ô)</li>
+                            <li><strong>Xe Địch:</strong> Di chuyển ngang/dọc không giới hạn</li>
+                            <li><strong>Tướng Địch:</strong> Di chuyển 1 ô theo mọi hướng</li>
+                        </ul>
+                        
+                        <h6 class="mt-3">Cách đọc tọa độ:</h6>
+                        <div class="small">
+                            <p><strong>Ví dụ:</strong> "Hàng 3, Cột 1" = Ô ở hàng thứ 3, cột thứ 1</p>
+                            <p><strong>Bàn cờ:</strong> 9 hàng x 8 cột</p>
+                            <p><strong>Đếm từ:</strong> Trên xuống dưới, trái sang phải</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bàn cờ -->
+            <div class="col-md-9">
+                <div class="chess-board-container">
+                    <div class="board-container">
+                        <div class="corner-label">車</div>
+                        <div id="chessBoard" class="xiangqi-board">
+                            <!-- Đường ngang -->
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            <div class="horizontal-line"></div>
+                            
+                            <!-- Đường dọc -->
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            <div class="vertical-line"></div>
+                            
+                            <!-- Đường chéo (cung điện) -->
+                            <div class="diagonal-line diagonal-1"></div>
+                            <div class="diagonal-line diagonal-2"></div>
+                            <div class="diagonal-line diagonal-3"></div>
+                            <div class="diagonal-line diagonal-4"></div>
+                            
+                            <!-- Điểm giao nhau sẽ được tạo bằng JavaScript -->
+                        </div>
+                        <div class="corner-label">車</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal cấu hình AI -->
+    <div class="modal fade" id="aiConfigModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cấu hình AI API</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">AI Provider:</label>
+                        <select id="aiProvider" class="form-select">
+                            <option value="local">Local AI (Khuyến nghị)</option>
+                            <option value="openai">OpenAI GPT</option>
+                            <option value="google">Google AI</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">API Key:</label>
+                        <input type="password" id="apiKey" class="form-control" placeholder="Nhập API key nếu cần">
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Lưu ý:</strong> Local AI đã được train và hoạt động tốt nhất cho game này.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="saveAIConfig">Lưu cấu hình</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal kết thúc game -->
+    <div class="modal fade" id="gameOverModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="gameOverTitle">Kết thúc game</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="gameOverMessage"></p>
+                    <div class="text-center">
+                        <div id="gameOverIcon" class="display-1 mb-3"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Chơi lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 

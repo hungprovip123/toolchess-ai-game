@@ -1,0 +1,29 @@
+{
+  "bestIndividual": {
+    "pieceValues": {
+      "xe": 143.85335551837758,
+      "xe-dich": 59.89457697650123,
+      "phao": 82.73509335858235,
+      "tuong": 62.8543943917755,
+      "tuong-dich": 218.61484820127808,
+      "si": 14.731134437389947,
+      "ma": 35.500978571409355,
+      "tot": 17.206740732111776
+    },
+    "centerControlWeight": 290.99628852412025,
+    "edgePenalty": 58.21643356731215,
+    "cornerPenalty": 344.5884131050962,
+    "safetyBonus": 357.7647947659294,
+    "dangerPenalty": 164.33959644444485,
+    "escapeRouteWeight": 138.519886619064,
+    "enemyDistanceWeight": 85.99387278303107,
+    "captureBonus": 246.26194193679322,
+    "checkPenalty": 451.1621217966991,
+    "checkmateBonus": 2962.5071343089676,
+    "survivalBonus": 415.9681463787919,
+    "mobilityWeight": 147.69318135266587,
+    "territoryControlWeight": 218.11154982177968,
+    "fitness": 1033495.2446318405
+  },
+  "timestamp": "2025-07-31T17:21:05.774Z"
+}
